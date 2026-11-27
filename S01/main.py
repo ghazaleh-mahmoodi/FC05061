@@ -1,0 +1,10 @@
+print("Hello world")
+print("\n")
+print("Hello \t world")
+print(r"Hello \t world")
+
+print(2)
+print("2*3")
+print(2+3)
+print((2+3)*5)
+print(2+(3*5))
