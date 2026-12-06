@@ -40,10 +40,10 @@ def garden(c,d):
 
 
 turtle.tracer(0)
-for i in range(365):
-    garden(20,i)
-    turtle.update()
-    time.sleep(0.1)
-    turtle.clear()
+# for i in range(365):
+garden(20,0)
+turtle.update()
+# time.sleep(0.1)
+# turtle.clear()
 
 turtle.mainloop()

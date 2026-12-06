@@ -1,0 +1,5 @@
+n=0, max=0
+n=4, max=0
+n=4, max=4
+n=6, max=6
+n=2, max=6
