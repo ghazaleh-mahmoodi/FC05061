@@ -1,6 +1,3 @@
-a = [1, 2, 3, 4]
-
-
 def is_countain_vowel(vowel, n):
     for v in vowel:
         if v == n:
@@ -14,7 +11,6 @@ vowel= ["A", "I", "O", "U", "E", "a", "i", "o", "u","e"]
 
 for n in my_name:
     if is_countain_vowel(vowel, n):
-    # if n == 'a':
         continue
     else:
         new_name+=n
