@@ -17,23 +17,27 @@ def make_ball():
 
 def make_blocks(cols, rows): # 5 , 7
     bls = []
-    xstart = -300
+    xstart = -350
     ystart = 300
-    for col in range(cols):
-        bl = turtle.Turtle()
-        bl.shape('square')
-        bl.shapesize(stretch_wid=5, stretch_len=10)
-        bl.color(random.random(),random.random(),random.random())
-        bl.penup()
-        bl.setpos(xstart, ystart)
-        xstart = xstart + 70
-        bls.append(bl)
+    for row in range(rows):
+        for col in range(cols):
+            bl = turtle.Turtle()
+            bl.shape('square')
+            bl.shapesize(stretch_wid=1, stretch_len=5)
+            bl.color(random.random(),random.random(),random.random())
+            bl.penup()
+            bl.setpos(xstart, ystart)
+            xstart = xstart + 120
+            bls.append(bl)
+        ystart = ystart - 40
+        xstart = -350
+
     return bls
 
 def make_paddle():
     pd = turtle.Turtle()
     pd.shape('square')
-    pd.shapesize(stretch_wid=5, stretch_len=10)
+    pd.shapesize(stretch_wid=1, stretch_len=5)
     pd.color(random.random(),random.random(),random.random())
     pd.penup()
     pd.setpos(0,-300)
