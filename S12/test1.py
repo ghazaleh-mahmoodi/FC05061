@@ -17,8 +17,6 @@ def init():
     screen.onkey(paddle_left, "Left")
     screen.onkey(paddle_right, "Right")
     screen.listen()
-
-
 def make_ball():
     b = turtle.Turtle()
     b.penup()
@@ -58,22 +56,28 @@ def make_paddle():
     return pd
 
 def hit_side_wall(t):
-    return False
-
-def dist_cartesian(t1, t2):
-    x1,y1 = t1.pos()
-    x2,y2 = t2.pos()
-    return ((x1-x2)**2 + (y1-y2)**2)**0.5
-
-def dist(t1, t2):
+    if t.xcor() > 400 or t.xcor() < -400:
+        t.dx = -t.dx
+    
+def hit(t1, t2):
     x1,y1 = t1.pos()
     x2,y2 = t2.pos()
     return math.fabs(x1-x2) < 30  and math.fabs(y1-y2) < 10
+
+def make_pen():
+    p = turtle.Turtle()
+    p.penup()
+    p.setpos(370,-250)
+    p.pencolor('red')
+    p.hideturtle()
+    return p
 
 init()
 blocks = make_blocks(7,5)
 ball = make_ball()
 paddle = make_paddle()
+score_pen = make_pen()
+score = 0
 
 while True:
     bx,by = ball.pos()
@@ -81,22 +85,24 @@ while True:
     if hit_side_wall(ball):
         ball.dx = - ball.dx
 
-    bx,by = ball.pos()
-    px,py = paddle.pos()
-    if math.fabs(bx-px) < 30  and math.fabs(by-py) < 10:
+    if hit(ball, paddle):
         if ball.dy < 0:
             ball.dy = - ball.dy
-    
-    if ball.xcor() > 400 or ball.xcor() < -400:
-        ball.dx = - ball.dx
 
     for bl in blocks:
-        if dist(bl, ball) < 20:
+        if hit(bl, ball):
+            score = score + 1
             ball.dy = - ball.dy
             bl.setpos(10000,10000)
 
+    if ball.ycor() < -350:
+        ball.setpos(0,0)
+
+    score_pen.clear()
+    score_pen.write(f"Score: {score}" , align="left", font=("Arial", 16, "normal"))
+
     turtle.update()
-    time.sleep(0.01)
+    time.sleep(0.02)
 
 
 
