@@ -1,4 +1,3 @@
-import pytest
 import S10
 
 def test_add():
