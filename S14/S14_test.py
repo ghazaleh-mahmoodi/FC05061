@@ -1,7 +1,7 @@
 import S14
 import pytest
 
-@pytest.mark.skip("Not Implemented")
+# @pytest.mark.skip("Not Implemented")
 def test_student_avg():
     students = [
         {"Name": "Zahra", "Age": 18, "Scores": [15, 19, 17]},
@@ -18,7 +18,7 @@ def test_student_avg():
     assert S14.student_avg(students)[0]["Avg"] == 16.33
     assert S14.student_avg([]) == []
 
-@pytest.mark.skip("Not Implemented")
+# @pytest.mark.skip("Not Implemented")
 def test_avg_age():
     students = [
         {"Name": "Zahra", "Age": 18, "Scores": [15, 19, 17]},

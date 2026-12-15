@@ -16,14 +16,40 @@ StudentList = [
 # Q1. Calculate each student's average (Scores).
 # Store the rounded average (2 decimal places) in a new key, "Avg",
 # in each student's dictionary. Return the updated list.
-def student_avg(students):
-    pass
+def caculate_avg(nums):
+    sum = 0
+    for s in nums:
+        sum+=s
+    return round(sum/len(nums), 2)
 
+def student_avg(students):
+
+    for st in students:
+        # print(type(st))
+        # sum = 0
+        # for s in st['Scores']:
+        #     sum+=s
+        # st['Avg'] = round(sum/len(st['Scores']), 2)
+
+        #append
+        st['Avg'] = caculate_avg(st['Scores'])
+
+    return students
+
+print(student_avg(StudentList))
 
 # Q2. Calculate the average age of all students.
 # Round to 2 decimal places. Return 0 for an empty list.
 def avg_age(students):
-    pass
+    if len(students) == 0:
+        return 0
+    
+    sum = 0
+    for s in students:
+        sum+= s['Age']
+
+    return round(sum/len(students), 2)
+
 
 # Q3. Return the name of the student with the highest average score.
 # Use the "Avg" key calculated in Q1.

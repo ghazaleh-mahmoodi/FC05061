@@ -50,7 +50,7 @@ def is_prime(n):
 
 
 print(sum_at_prime_indices([1, 2, 6, 6, 7]))
-print(sum_at_prime_indices([1, 2, 6, 6, 7]))
+
 
 
 
