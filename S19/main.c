@@ -7,9 +7,9 @@ void swap(int* pa, int* pb)
     *pb = t;
 }
 
-void getinput(int* a)
+void getinput(int* pa)
 {
-    *a = 5;
+    *pa = 5;
 }
 
 void main()
