@@ -101,8 +101,8 @@ void main()
     printf("append : %s\n", pchName);
     printf("%s %s", pchName,pchName_c1);
 
-    //warning
-    char n[3] = "ALI 0123456";
-    printf("%s\n", n);
+    //
+    // char n[3] = "ALI 0123456";
+    // printf("%s\n", n);
 
 }
